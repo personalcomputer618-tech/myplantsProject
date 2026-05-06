@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>عالم النباتات - إنشاء حساب</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:10px;font-family:Cairo;">
+  <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2C7 6 5 10 5 14c0 5 3 8 7 8s7-3 7-8c0-4-2-8-7-12z"
+          fill="#2d7a4f"/>
+    <path d="M12 22C12 14 12 10 12 2"
+          stroke="#1e5535" stroke-width="1.5"/>
+  </svg>
+  <div style="line-height:1">
+    <div style="font-size:18px;font-weight:900;color:#2d7a4f;">
+      عالم النباتات
+    </div>
+    <div style="font-size:11px;color:#5a7a5a;">
+      Plant World
+    </div>
+  </div>
+</div>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="plants.html">أنواع النباتات</a></li>
+      <li><a href="register.html" class="active">إنشاء حساب</a></li>
+      <li><a href="login.html">تسجيل الدخول</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-page register-page">
+    <div class="auth-decoration">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <span class="deco-emoji e1">🌱</span>
+      <span class="deco-emoji e2">🌸</span>
+      <span class="deco-emoji e3">🍀</span>
+    </div>
+
+    <div class="auth-card wide-card">
+      <div class="auth-header">
+        <div class="auth-icon">🌱</div>
+        <h2>إنشاء حساب جديد</h2>
+        <p>انضم إلى مجتمع محبّي النباتات اليوم!</p>
+      </div>
+
+      <div class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullname">👤 الاسم الكامل</label>
+            <input type="text" id="fullname" placeholder="أدخل اسمك الكامل" />
+          </div>
+          <div class="form-group">
+            <label for="email">📧 البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="example@email.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-username">🪴 اسم المستخدم</label>
+            <input type="text" id="reg-username" placeholder="اختر اسم مستخدم فريد" />
+          </div>
+          <div class="form-group">
+            <label for="phone">📱 رقم الجوال (اختياري)</label>
+            <input type="tel" id="phone" placeholder="05xxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-password">🔒 كلمة المرور</label>
+            <div class="password-wrapper">
+              <input type="password" id="reg-password" placeholder="8 أحرف على الأقل" />
+              <span class="toggle-pass" onclick="togglePassword('reg-password', this)">👁️</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">🔒 تأكيد كلمة المرور</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirm-password" placeholder="أعد إدخال كلمة المرور" />
+              <span class="toggle-pass" onclick="togglePassword('confirm-password', this)">👁️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="interest">🌿 اهتمامك الرئيسي</label>
+          <select id="interest">
+            <option value="">-- اختر مجال اهتمامك --</option>
+            <option value="indoor">نباتات داخلية</option>
+            <option value="outdoor">نباتات خارجية</option>
+            <option value="flowers">الزهور والورود</option>
+            <option value="herbs">الأعشاب الطبية</option>
+            <option value="cactus">الصبار والعصاريات</option>
+          </select>
+        </div>
+
+        <div class="form-group terms-group">
+          <label class="terms-label">
+            <input type="checkbox" id="terms"/>
+            أوافق على <a href="#">الشروط والأحكام</a> وسياسة الخصوصية
+          </label>
+        </div>
+
+        <button class="btn-submit" onclick="handleRegister()">إنشاء الحساب 🌱</button>
+
+        <div id="register-msg" class="form-msg"></div>
+
+        <div class="auth-switch">
+          لديك حساب بالفعل؟ <a href="login.html">سجّل دخولك</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">🌿 عالم النباتات</div>
+      <p>موقع تعليمي متخصص في عالم النباتات والبستنة</p>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="plants.html">النباتات</a>
+        <a href="register.html">إنشاء حساب</a>
+        <a href="login.html">تسجيل الدخول</a>
+      </div>
+      <p class="footer-copy">© 2026 عالم النباتات — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script>
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+      el.textContent = input.type === 'password' ? '👁️' : '🙈';
+    }
+
+    function handleRegister() {
+    localStorage.setItem('user', JSON.stringify({
+  username: username,
+  password: pass
+}));
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const pass = document.getElementById('reg-password').value.trim();
+      const confirm = document.getElementById('confirm-password').value.trim();
+      const terms = document.getElementById('terms').checked;
+      const msg = document.getElementById('register-msg');
+
+      if (!fullname || !email || !username || !pass || !confirm) {
+        msg.textContent = '⚠️ يرجى تعبئة جميع الحقول المطلوبة';
+        msg.className = 'form-msg error';
+      } else if (pass !== confirm) {
+        msg.textContent = '❌ كلمتا المرور غير متطابقتين';
+        msg.className = 'form-msg error';
+      } else if (!terms) {
+        msg.textContent = '⚠️ يرجى الموافقة على الشروط والأحكام';
+        msg.className = 'form-msg error';
+      } else {
+        msg.textContent = '✅ تم إنشاء الحساب بنجاح! جاري التحويل...';
+        msg.className = 'form-msg success';
+        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
